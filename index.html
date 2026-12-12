@@ -364,7 +364,7 @@ body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opa
       <p>Especialista em cílios e sobrancelhas, trabalho com técnica personalizada para cada rosto — nada de padrão pronto. Meu objetivo é que você se olhe no espelho e se reconheça, só que ainda mais bonita.</p>
       <p>No Mari Beauty Space, cada atendimento é feito com calma, produtos de qualidade e atenção aos detalhes, do design ao acabamento.</p>
       <div class="stats" id="stats">
-        <div class="stat"><div class="valor" data-contar="11">0</div><div class="rotulo">Procedimentos</div></div>
+        <div class="stat"><div class="valor" data-contar="2000" data-sufixo="+">0</div><div class="rotulo">Clientes atendidas</div></div>
         <div class="stat"><div class="valor" data-contar="100" data-sufixo="%">0</div><div class="rotulo">Personalizado</div></div>
         <div class="stat"><div class="valor" data-contar="40" data-sufixo="%">0</div><div class="rotulo">Sinal no Pix</div></div>
       </div>
@@ -560,24 +560,50 @@ const listaPrecos = cat => PROCEDIMENTOS.filter(p => !cat || p.cat === cat)
   .map(p => `• ${p.nome}: <strong>${fmt(p.preco)}</strong>`).join("<br>");
 
 const RESPOSTAS = [
-  {chaves:["agendar","horario","horário","marcar","agenda","vaga"],
-   resp:() => `Pra agendar é rapidinho: escolha o procedimento aqui na página, toque em <strong>Agendar</strong> e selecione o dia e horário na agenda online. O horário é garantido com um sinal de ${CONFIG.sinalPercentual}% no Pix. Quer que eu te mostre os procedimentos?`},
-  {chaves:["sinal","pix","pagar","pagamento","cartao","cartão"],
-   resp:() => `Funciona assim: no agendamento você paga um sinal de <strong>${CONFIG.sinalPercentual}% do procedimento no Pix</strong> e o horário fica reservado só pra você. O restante é pago no dia do atendimento, no Pix ou cartão.`},
-  {chaves:["cilios","cílios","extensao","extensão","volume","fox","lash"],
-   resp:() => `Nossos procedimentos de cílios:<br>${listaPrecos("Cílios")}<br><br>Se você quer volume sem exagero, o Volume Brasileiro é o mais pedido. Quer agendar algum?`},
+  {chaves:["agendar","horario","marcar","agenda","vaga","disponivel","disponibilidade"],
+   resp:() => `Pra agendar é rapidinho: toque em <strong>Agendar</strong> em qualquer procedimento aqui do site e você cai na agenda online da Mari. Lá você escolhe o dia e o horário que quiser — os ocupados aparecem indisponíveis — e garante a vaga pagando o sinal de ${CONFIG.sinalPercentual}% no Pix. Você ainda recebe lembrete automático do horário. 💛`},
+  {chaves:["sinal","pix","pagar","pagamento","cartao","parcela","parcelar","entrada"],
+   resp:() => `Funciona assim: no agendamento você paga um sinal de <strong>${CONFIG.sinalPercentual}% do procedimento no Pix</strong> e o horário fica reservado só pra você. O restante é pago no dia do atendimento, no Pix ou cartão. Sem o sinal, o horário não fica garantido.`},
+  {chaves:["onde","local","endereco","fica","curicica","bairro","chegar","mapa","estacionamento"],
+   resp:() => `O Mari Beauty Space fica em <strong>Curicica, Rio de Janeiro</strong>. O endereço completo com a localização você recebe na confirmação do agendamento. Se quiser antes, chama a Mari no <a href="${wppLink("Oi, Mari! Vim pelo site, pode me passar o endereço do espaço?")}" target="_blank">WhatsApp</a> que ela te passa certinho.`},
+  {chaves:["quem e","quem é","sobre a mari","mariana","experiencia","experiência","conhecer","profissional"],
+   resp:() => `A Mari é a <strong>Mariana Marília</strong>, especialista em cílios, sobrancelhas e maquiagem. Ela já atendeu <strong>mais de 2.000 clientes</strong> aqui em Curicica, sempre com técnica personalizada pro rosto de cada uma — nada de padrão pronto. Dá uma olhada nos trabalhos dela no <a href="https://instagram.com/${CONFIG.instagram}" target="_blank">Instagram @${CONFIG.instagram}</a>.`},
+  {chaves:["instagram","insta","fotos","trabalhos","portfolio","portfólio","resultados"],
+   resp:() => `Os trabalhos da Mari estão no Instagram <a href="https://instagram.com/${CONFIG.instagram}" target="_blank"><strong>@${CONFIG.instagram}</strong></a> — fotos reais de clientes, antes e depois e novidades. Segue lá pra acompanhar!`},
+  {chaves:["whatsapp","telefone","contato","numero","número","falar com","chamar"],
+   resp:() => `Você fala direto com a Mari no WhatsApp <a href="${wppLink("Oi, Mari! Vim pelo site e quero saber mais.")}" target="_blank"><strong>(21) 97996-2217</strong></a>. Pra agendar, o caminho mais rápido é o botão Agendar aqui do site, que já garante seu horário com o sinal.`},
+  {chaves:["cilios","extensao","volume","fox","lash","fio a fio"],
+   resp:() => `Nossos procedimentos de cílios:<br>${listaPrecos("Cílios")}<br><br>Se você quer volume sem exagero, o Volume Brasileiro é o mais pedido. Pra olhar marcante, o Fox Eyes. Quer agendar algum?`},
   {chaves:["sobrancelha","henna","lamination","design","brow"],
-   resp:() => `Para sobrancelhas temos:<br>${listaPrecos("Sobrancelha")}<br><br>O design é sempre personalizado pro seu rosto. Quer agendar?`},
-  {chaves:["preco","preço","valor","quanto custa","tabela"],
-   resp:() => `Aqui estão todos os valores:<br>${listaPrecos()}<br><br>O sinal pra reservar é de ${CONFIG.sinalPercentual}% no Pix.`},
-  {chaves:["dura","duracao","duração","manutencao","manutenção","cuidado"],
-   resp:() => `A extensão dura de 3 a 4 semanas com os cuidados certos, e a manutenção é a cada 15 a 20 dias. Nas primeiras 24h evite molhar os cílios e produtos oleosos na região dos olhos.`},
-  {chaves:["remarcar","cancelar","falta","desmarcar"],
-   resp:() => `Precisando remarcar, avise com antecedência pelo WhatsApp que a gente muda sua data e o sinal continua valendo. Só em caso de falta sem aviso o sinal não é devolvido.`},
-  {chaves:["onde","local","endereco","endereço","fica"],
-   resp:() => `O endereço completo e a localização você recebe na confirmação do agendamento. Qualquer dúvida, chama a Mari no <a href="${wppLink("Oi, Mari! Vim pelo site, pode me passar o endereço?")}" target="_blank">WhatsApp</a>.`},
-  {chaves:["maquiagem","make","buco","buço"],
-   resp:() => `Também fazemos depilação do buço (${fmt(20)}) e maquiagem para eventos (valor a combinar). Quer agendar?`}
+   resp:() => `Para sobrancelhas temos:<br>${listaPrecos("Sobrancelha")}<br><br>O design é sempre personalizado pro seu rosto, respeitando o formato natural. Quer agendar?`},
+  {chaves:["maquiagem","make","evento","festa","casamento","formatura"],
+   resp:() => `A Mari faz maquiagem completa pra eventos — festa, casamento, formatura, ensaio. O valor é a combinar, porque depende da produção que você quer. Chama ela no <a href="${wppLink("Oi, Mari! Quero saber sobre maquiagem para um evento.")}" target="_blank">WhatsApp</a> contando a data e o tipo de evento que ela te passa o valor.`},
+  {chaves:["preco","valor","quanto custa","tabela","custa"],
+   resp:() => `Aqui estão todos os valores:<br>${listaPrecos()}<br><br>O sinal pra reservar é de ${CONFIG.sinalPercentual}% no Pix, e o restante no dia do atendimento.`},
+  {chaves:["dura","duracao","manutencao","cuidado","molhar","rimel","rímel"],
+   resp:() => `A extensão dura de 3 a 4 semanas com os cuidados certos, e a manutenção é a cada 15 a 20 dias pra manter o volume bonito. Nas primeiras 24h evite molhar os cílios, e depois evite produtos oleosos na região dos olhos e não esfregue. Rímel não precisa — você já acorda pronta!`},
+  {chaves:["doi","dor","alergia","sensivel","sensível","ardencia","ardência","gestante","gravida","grávida"],
+   resp:() => `O procedimento é indolor — a maioria das clientes relaxa e até dorme durante o atendimento. Se você tem alergia conhecida a cosméticos, olhos muito sensíveis ou está gestante, avisa a Mari antes no <a href="${wppLink("Oi, Mari! Tenho uma dúvida sobre alergia/sensibilidade antes de agendar.")}" target="_blank">WhatsApp</a> que ela avalia o seu caso com cuidado.`},
+  {chaves:["remarcar","cancelar","falta","desmarcar","atraso","atrasar"],
+   resp:() => `Precisando remarcar, avise com antecedência pelo WhatsApp que a gente muda sua data e o sinal continua valendo. Só em caso de falta sem aviso o sinal não é devolvido. Se for atrasar, avisa também pra Mari se organizar.`},
+  {chaves:["unha","cabelo","facial","limpeza de pele","depilacao corporal"],
+   resp:() => `Aqui no Mari Beauty Space a especialidade é <strong>cílios, sobrancelhas e maquiagem</strong> — unha, cabelo e facial a Mari não faz. Mas no que ela faz, ela é especialista: mais de 2.000 clientes atendidas. Quer conhecer os procedimentos de cílios e sobrancelha?`},
+  {chaves:["buco","depilacao"],
+   resp:() => `Fazemos depilação do buço por ${fmt(20)}, rapidinho e delicado. Dá pra agendar junto com outro procedimento. Quer agendar?`},
+  {chaves:["remocao","remover","tirar os cilios","tirar a extensao"],
+   resp:() => `A remoção da extensão custa ${fmt(40)} e é feita com produto próprio, sem danificar seus fios naturais. Nunca arranque em casa, tá? Quer agendar a remoção?`},
+  {chaves:["funciona","aberto","abre","fecha","dias","semana","sabado","domingo","feriado"],
+   resp:() => `A agenda online funciona 24 horas: você pode agendar a qualquer momento pelo botão Agendar aqui do site e lá aparecem os dias e horários que a Mari atende, com os ocupados já marcados como indisponíveis.`},
+  {chaves:["desconto","promocao","promo","combo","pacote"],
+   resp:() => `Os valores do site já são os oficiais da Mari. Pra saber de alguma condição especial ou montar um combo (cílios + sobrancelha, por exemplo), chama ela no <a href="${wppLink("Oi, Mari! Quero saber se tem alguma condição especial ou combo.")}" target="_blank">WhatsApp</a>.`},
+  {chaves:["domicilio","em casa","vai ate","atende em"],
+   resp:() => `O atendimento é no espaço da Mari em Curicica, com toda a estrutura preparada pra você relaxar. Qualquer dúvida sobre o atendimento, chama ela no <a href="${wppLink("Oi, Mari! Vim pelo site e tenho uma dúvida sobre o atendimento.")}" target="_blank">WhatsApp</a>.`},
+  {chaves:["curso","aula","aprender","ensina"],
+   resp:() => `Sobre cursos e aulas, fala direto com a Mari no <a href="${wppLink("Oi, Mari! Quero saber sobre cursos.")}" target="_blank">WhatsApp</a> que ela te conta certinho.`},
+  {chaves:["oi","ola","bom dia","boa tarde","boa noite"],
+   resp:() => `Oi! 💛 Que bom te ver por aqui. Posso te ajudar com procedimentos, valores, agendamento ou cuidados. O que você procura?`},
+  {chaves:["obrigada","obrigado","valeu"],
+   resp:() => `Imagina, foi um prazer! 💛 Se quiser garantir um horário, é só tocar em Agendar. Te esperamos no Mari Beauty Space!`}
 ];
 
 function responder(texto){
@@ -588,7 +614,7 @@ function responder(texto){
     `Boa pergunta! Pra te responder certinho, chama a Mari no <a href="${wppLink("Oi, Mari! Vim pelo site e tenho uma dúvida: " + texto)}" target="_blank">WhatsApp</a> que ela te atende pessoalmente. Posso ajudar com preços, agendamento ou cuidados também.`), 450);
 }
 
-const QUICK = ["Quero agendar", "Ver preços", "Como funciona o sinal?", "Cuidados com os cílios"];
+const QUICK = ["Quero agendar", "Ver preços", "Onde fica?", "Como funciona o sinal?", "Quem é a Mari?"];
 function renderQuick(){
   chatQuick.innerHTML = QUICK.map(q => `<button>${q}</button>`).join("");
   chatQuick.querySelectorAll("button").forEach(b => b.onclick = () => { msg(b.textContent, "eu"); responder(b.textContent); });
