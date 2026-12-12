@@ -369,8 +369,8 @@ body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opa
       <p>Especialista em cílios e sobrancelhas, trabalho com técnica personalizada para cada rosto — nada de padrão pronto. Meu objetivo é que você se olhe no espelho e se reconheça, só que ainda mais bonita.</p>
       <p>No Mari Beauty Space, cada atendimento é feito com calma, produtos de qualidade e atenção aos detalhes, do design ao acabamento.</p>
       <div class="stats" id="stats">
-        <div class="stat"><div class="valor" data-contar="2000" data-sufixo="+">0</div><div class="rotulo">Clientes atendidas</div></div>
-        <div class="stat"><div class="valor" data-contar="100" data-sufixo="%">0</div><div class="rotulo">Personalizado</div></div>
+        <div class="stat"><div class="valor" data-contar="300" data-sufixo="+">0</div><div class="rotulo">Clientes atendidas</div></div>
+        <div class="stat"><div class="valor" data-contar="4">0</div><div class="rotulo">Anos de experiência</div></div>
         <div class="stat"><div class="valor" data-contar="40" data-sufixo="%">0</div><div class="rotulo">Sinal no Pix</div></div>
       </div>
       <a class="btn" id="sobreInsta" target="_blank" rel="noopener" style="margin-top:30px">Ver trabalhos no Instagram</a>
@@ -580,7 +580,7 @@ const RESPOSTAS = [
   {chaves:["onde","local","endereco","fica","curicica","bairro","chegar","mapa","estacionamento"],
    resp:() => `O Mari Beauty Space fica na <strong>Rua André Rocha, 2999 — Curicica, Rio de Janeiro</strong>. Atendemos de segunda a sábado, das 8h às 19h, com horário marcado. Qualquer dúvida pra chegar, chama a Mari no <a href="${wppLink("Oi, Mari! Vim pelo site, pode me passar o endereço do espaço?")}" target="_blank">WhatsApp</a> que ela te passa certinho.`},
   {chaves:["quem e","quem é","sobre a mari","mariana","experiencia","experiência","conhecer","profissional"],
-   resp:() => `A Mari é a <strong>Mariana Marília</strong>, especialista em cílios, sobrancelhas e maquiagem. Ela já atendeu <strong>mais de 2.000 clientes</strong> aqui em Curicica, sempre com técnica personalizada pro rosto de cada uma — nada de padrão pronto. Dá uma olhada nos trabalhos dela no <a href="https://instagram.com/${CONFIG.instagram}" target="_blank">Instagram @${CONFIG.instagram}</a>.`},
+   resp:() => `A Mari é a <strong>Mariana Marília</strong>, especialista em cílios, sobrancelhas e maquiagem. Ela tem <strong>4 anos de experiência</strong> e já atendeu <strong>mais de 300 clientes</strong> aqui em Curicica, sempre com técnica personalizada pro rosto de cada uma — nada de padrão pronto. Dá uma olhada nos trabalhos dela no <a href="https://instagram.com/${CONFIG.instagram}" target="_blank">Instagram @${CONFIG.instagram}</a>.`},
   {chaves:["instagram","insta","fotos","trabalhos","portfolio","portfólio","resultados"],
    resp:() => `Os trabalhos da Mari estão no Instagram <a href="https://instagram.com/${CONFIG.instagram}" target="_blank"><strong>@${CONFIG.instagram}</strong></a> — fotos reais de clientes, antes e depois e novidades. Segue lá pra acompanhar!`},
   {chaves:["whatsapp","telefone","contato","numero","número","falar com","chamar"],
@@ -600,7 +600,7 @@ const RESPOSTAS = [
   {chaves:["remarcar","cancelar","falta","desmarcar","atraso","atrasar"],
    resp:() => `Precisando remarcar, avise com antecedência pelo WhatsApp que a gente muda sua data e o sinal continua valendo. Só em caso de falta sem aviso o sinal não é devolvido. Se for atrasar, avisa também pra Mari se organizar.`},
   {chaves:["unha","cabelo","facial","limpeza de pele","depilacao corporal"],
-   resp:() => `Aqui no Mari Beauty Space a especialidade é <strong>cílios, sobrancelhas e maquiagem</strong> — unha, cabelo e facial a Mari não faz. Mas no que ela faz, ela é especialista: mais de 2.000 clientes atendidas. Quer conhecer os procedimentos de cílios e sobrancelha?`},
+   resp:() => `Aqui no Mari Beauty Space a especialidade é <strong>cílios, sobrancelhas e maquiagem</strong> — unha, cabelo e facial a Mari não faz. Mas no que ela faz, ela é especialista: 4 anos de experiência e mais de 300 clientes atendidas. Quer conhecer os procedimentos de cílios e sobrancelha?`},
   {chaves:["buco","depilacao"],
    resp:() => `Fazemos depilação do buço por ${fmt(20)}, rapidinho e delicado. Dá pra agendar junto com outro procedimento. Quer agendar?`},
   {chaves:["remocao","remover","tirar os cilios","tirar a extensao"],
