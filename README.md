@@ -21,8 +21,13 @@ Rua André Rocha, 2999 — Curicica, Rio de Janeiro · Seg a sáb, 8h às 19h
 Redesign editorial premium estilo "biosite" de estética (referência: site da
 Dra. Laura Beatriz), a pedido do Thiago, que achou a v2–v4 amadora pelo excesso
 de enfeites. Paleta bege claríssimo/off-white, marrom café e dourado suave;
-Cormorant Garamond nos títulos, Jost leve no corpo, Great Vibes só em palavras
-de destaque. Removidos: seções pretas pesadas, pinça 3D, palavra gigante,
+Cinzel (serifada clássica em caixa-alta espaçada) nos títulos, nome da
+Mariana, cards biosite e nomes de procedimentos; Great Vibes nos detalhes
+em script (assinatura sobre a foto, palavras de destaque, numerais dos
+passos); Cormorant Garamond itálica na frase/depoimentos/preços e Jost leve
+no corpo. Preloader segue em Playfair Display, como aprovado.
+(Fontes revertidas ao padrão da prévia v9 em 12/12 noite, a pedido do
+Thiago — Italiana e Pinyon Script testadas nas v10/v11 foram descartadas.) Removidos: seções pretas pesadas, pinça 3D, palavra gigante,
 marquee, cursor customizado, tilt 3D e botões magnéticos.
 
 1. Preloader aprovado pelo Thiago, mantido exatamente: monograma MB + linha
@@ -34,8 +39,7 @@ marquee, cursor customizado, tilt 3D e botões magnéticos.
 3. Perfil: foto circular, monograma MB, "Mariana Marília",
    "Lash & Brow & Makeup Artist", @maribeautyspace_, botão Agendar horário e
    estatísticas discretas (800+ clientes atendidas · 2 anos de experiência).
-4. Cards grandes estilo biosite (foto à direita, título serifado + palavra em
-   script) para Cílios, Sobrancelhas e Maquiagem, levando às seções.
+4. Cards grandes estilo biosite (foto à direita, título em Cinzel com palavra de destaque em script dourada) para Cílios, Sobrancelhas e Maquiagem, levando às seções.
 5. Procedimentos em lista editorial limpa, agrupados por categoria, com
    miniatura, descrição, preço, valor para garantir o horário e botão Agendar
    em cada um (12 itens; tabela de sinais abaixo).
